@@ -1,0 +1,400 @@
+{
+  "effective": "2026-12-01T00:00:00Z",
+  "request": {
+    "county": "lake",
+    "person": "w18",
+    "available_from": "2026-12-01T09:00:00Z",
+    "available_until": "2026-12-01T19:00:00Z",
+    "limit": 2,
+    "at": "2026-12-01T08:00:00Z"
+  },
+  "degraded": {
+    "county": "lake",
+    "person": "w18",
+    "available_from": "2026-12-01T09:00:00Z",
+    "available_until": "2026-12-01T12:00:00Z",
+    "limit": 2,
+    "at": "2026-12-01T08:00:00Z"
+  },
+  "channels": {
+    "shift_feasibility": [
+      {
+        "id": "north",
+        "county": "lake",
+        "district": "north-lake",
+        "travel_minutes": 22,
+        "allowed": true
+      },
+      {
+        "id": "cross",
+        "county": "lake",
+        "district": "across-lake",
+        "travel_minutes": 65,
+        "allowed": false
+      },
+      {
+        "id": "invalid-0",
+        "county": null,
+        "district": "north-lake",
+        "travel_minutes": 22,
+        "allowed": true
+      },
+      {
+        "id": "expired-feed-0",
+        "county": "lake",
+        "district": "north-lake",
+        "travel_minutes": 22,
+        "allowed": true,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-0",
+        "county": "lake",
+        "district": "north-lake",
+        "travel_minutes": 22,
+        "allowed": true
+      },
+      {
+        "id": "ambiguous-0",
+        "county": "lake",
+        "district": "north-lake",
+        "travel_minutes": 22,
+        "allowed": true,
+        "operation": "remove"
+      }
+    ],
+    "county_jobs": [
+      {
+        "id": "dock-load",
+        "county": "lake",
+        "district": "north-lake",
+        "employer": "pierworks",
+        "sector": "logistics",
+        "pay": 27,
+        "posted": "2026-12-01T07:50:00Z",
+        "start": "2026-12-01T13:00:00Z",
+        "finish": "2026-12-01T17:00:00Z",
+        "openings": 2
+      },
+      {
+        "id": "van-pack",
+        "county": "lake",
+        "district": "north-lake",
+        "employer": "pierworks",
+        "sector": "logistics",
+        "pay": 25,
+        "posted": "2026-12-01T07:50:00Z",
+        "start": "2026-12-01T13:20:00Z",
+        "finish": "2026-12-01T17:30:00Z",
+        "openings": 3
+      },
+      {
+        "id": "kitchen",
+        "county": "lake",
+        "district": "north-lake",
+        "employer": "pot-street",
+        "sector": "catering",
+        "pay": 20,
+        "posted": "2026-12-01T07:50:00Z",
+        "start": "2026-12-01T13:15:00Z",
+        "finish": "2026-12-01T17:15:00Z",
+        "openings": 4
+      },
+      {
+        "id": "invalid-1",
+        "county": null,
+        "district": "north-lake",
+        "employer": "pierworks",
+        "sector": "logistics",
+        "pay": 27,
+        "posted": "2026-12-01T07:50:00Z",
+        "start": "2026-12-01T13:00:00Z",
+        "finish": "2026-12-01T17:00:00Z",
+        "openings": 2
+      },
+      {
+        "id": "expired-feed-1",
+        "county": "lake",
+        "district": "north-lake",
+        "employer": "pierworks",
+        "sector": "logistics",
+        "pay": 27,
+        "posted": "2026-12-01T07:50:00Z",
+        "start": "2026-12-01T13:00:00Z",
+        "finish": "2026-12-01T17:00:00Z",
+        "openings": 2,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-1",
+        "county": "lake",
+        "district": "north-lake",
+        "employer": "pierworks",
+        "sector": "logistics",
+        "pay": 27,
+        "posted": "2026-12-01T07:50:00Z",
+        "start": "2026-12-01T13:00:00Z",
+        "finish": "2026-12-01T17:00:00Z",
+        "openings": 2
+      },
+      {
+        "id": "ambiguous-1",
+        "county": "lake",
+        "district": "north-lake",
+        "employer": "pierworks",
+        "sector": "logistics",
+        "pay": 27,
+        "posted": "2026-12-01T07:50:00Z",
+        "start": "2026-12-01T13:00:00Z",
+        "finish": "2026-12-01T17:00:00Z",
+        "openings": 2,
+        "operation": "remove"
+      }
+    ],
+    "visit_features": [
+      {
+        "id": "pier-recent",
+        "employer": "pierworks",
+        "last_seen": "2026-12-01T07:50:00Z",
+        "attended": 8,
+        "accepted": 10,
+        "verified": true
+      },
+      {
+        "id": "kitchen-recent",
+        "employer": "pot-street",
+        "last_seen": "2026-12-01T07:50:00Z",
+        "attended": 2,
+        "accepted": 3,
+        "verified": true
+      },
+      {
+        "id": "invalid-2",
+        "employer": null,
+        "last_seen": "2026-12-01T07:50:00Z",
+        "attended": 8,
+        "accepted": 10,
+        "verified": true
+      },
+      {
+        "id": "expired-feed-2",
+        "employer": "pierworks",
+        "last_seen": "2026-12-01T07:50:00Z",
+        "attended": 8,
+        "accepted": 10,
+        "verified": true,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-2",
+        "employer": "pierworks",
+        "last_seen": "2026-12-01T07:50:00Z",
+        "attended": 8,
+        "accepted": 10,
+        "verified": true
+      },
+      {
+        "id": "ambiguous-2",
+        "employer": "pierworks",
+        "last_seen": "2026-12-01T07:50:00Z",
+        "attended": 8,
+        "accepted": 10,
+        "verified": true,
+        "operation": "remove"
+      }
+    ],
+    "decline_memory": [
+      {
+        "id": "earlier-dock",
+        "person": "w18",
+        "job": "dock-load",
+        "kind": "seen",
+        "observed": "2026-12-01T07:50:00Z",
+        "expires": "2026-12-01T23:59:00Z",
+        "repetitions": 1
+      },
+      {
+        "id": "other-person",
+        "person": "w99",
+        "job": "dock-load",
+        "kind": "decline",
+        "observed": "2026-12-01T07:50:00Z",
+        "expires": "2026-12-01T23:59:00Z",
+        "repetitions": 1
+      },
+      {
+        "id": "invalid-3",
+        "person": null,
+        "job": "dock-load",
+        "kind": "seen",
+        "observed": "2026-12-01T07:50:00Z",
+        "expires": "2026-12-01T23:59:00Z",
+        "repetitions": 1
+      },
+      {
+        "id": "expired-feed-3",
+        "person": "w18",
+        "job": "dock-load",
+        "kind": "seen",
+        "observed": "2026-12-01T07:50:00Z",
+        "expires": "2026-12-01T23:59:00Z",
+        "repetitions": 1,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-3",
+        "person": "w18",
+        "job": "dock-load",
+        "kind": "seen",
+        "observed": "2026-12-01T07:50:00Z",
+        "expires": "2026-12-01T23:59:00Z",
+        "repetitions": 1
+      },
+      {
+        "id": "ambiguous-3",
+        "person": "w18",
+        "job": "dock-load",
+        "kind": "seen",
+        "observed": "2026-12-01T07:50:00Z",
+        "expires": "2026-12-01T23:59:00Z",
+        "repetitions": 1,
+        "operation": "remove"
+      }
+    ],
+    "employer_balance": [
+      {
+        "id": "logistic",
+        "kind": "sector",
+        "target": "logistics",
+        "cap": 2,
+        "distinct_bonus": 0.18
+      },
+      {
+        "id": "food",
+        "kind": "sector",
+        "target": "catering",
+        "cap": 2,
+        "distinct_bonus": 0.2
+      },
+      {
+        "id": "pier-cap",
+        "kind": "employer",
+        "target": "pierworks",
+        "cap": 1,
+        "distinct_bonus": 0
+      },
+      {
+        "id": "invalid-4",
+        "kind": null,
+        "target": "logistics",
+        "cap": 2,
+        "distinct_bonus": 0.18
+      },
+      {
+        "id": "expired-feed-4",
+        "kind": "sector",
+        "target": "logistics",
+        "cap": 2,
+        "distinct_bonus": 0.18,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-4",
+        "kind": "sector",
+        "target": "logistics",
+        "cap": 2,
+        "distinct_bonus": 0.18
+      },
+      {
+        "id": "ambiguous-4",
+        "kind": "sector",
+        "target": "logistics",
+        "cap": 2,
+        "distinct_bonus": 0.18,
+        "operation": "remove"
+      }
+    ],
+    "shift_board": [
+      {
+        "id": "lake-station",
+        "county": "lake",
+        "terminal": "lake-work",
+        "max_cards": 6,
+        "accepting": true
+      },
+      {
+        "id": "forest-station",
+        "county": "forest",
+        "terminal": "forest-work",
+        "max_cards": 5,
+        "accepting": false
+      },
+      {
+        "id": "invalid-5",
+        "county": null,
+        "terminal": "lake-work",
+        "max_cards": 6,
+        "accepting": true
+      },
+      {
+        "id": "expired-feed-5",
+        "county": "lake",
+        "terminal": "lake-work",
+        "max_cards": 6,
+        "accepting": true,
+        "starts": "2026-12-02T08:00:00Z",
+        "ends": "2026-12-01T08:00:00Z"
+      },
+      {
+        "id": "ambiguous-5",
+        "county": "lake",
+        "terminal": "lake-work",
+        "max_cards": 6,
+        "accepting": true
+      },
+      {
+        "id": "ambiguous-5",
+        "county": "lake",
+        "terminal": "lake-work",
+        "max_cards": 6,
+        "accepting": true,
+        "operation": "remove"
+      }
+    ]
+  },
+  "change": {
+    "channel": "county_jobs",
+    "publication": {
+      "revision": "van-shift-filled",
+      "effective": "2026-12-01T08:01:00Z",
+      "expected": "baseline",
+      "mode": "delta",
+      "rows": [
+        {
+          "id": "van-pack",
+          "county": "lake",
+          "district": "north-lake",
+          "employer": "pierworks",
+          "sector": "logistics",
+          "pay": 25,
+          "posted": "2026-12-01T07:50:00Z",
+          "start": "2026-12-01T13:20:00Z",
+          "finish": "2026-12-01T17:30:00Z",
+          "openings": 0
+        }
+      ]
+    },
+    "rollback": {
+      "revision": "baseline",
+      "expected": "van-shift-filled",
+      "effective": "2026-12-01T08:02:00Z"
+    },
+    "after": "2026-12-01T08:01:00Z",
+    "restored": "2026-12-01T08:02:00Z"
+  }
+}
