@@ -132,3 +132,48 @@ def test_concurrent_writers_publish_only_one_head(tmp_path):
         results = list(pool.map(publish, ('candidate-a', 'candidate-b')))
     assert results.count('conflict') == 1
     assert len(store.history(data['channel'])) == 2
+
+
+def test_traffic_rule_update_retracts_the_chain_but_keeps_the_issued_receipt(tmp_path):
+    store = open_store(tmp_path / 'service.sqlite')
+    data = fixture()
+    request = data['chain_request']
+    traffic = data['traffic_change']
+
+    before = store.decide(request)
+    baseline_board = before['result']
+    chain = next(plan for plan in baseline_board['plans'] if plan['kind'] == 'chain')
+    assert chain['transfer']['status'] == 'chain_ready'
+    assert chain['transfer']['travel_minutes'] == 20
+
+    store.publish(traffic['channel'], traffic['publication'])
+    after = open_store(tmp_path / 'service.sqlite').decide(dict(request, at=traffic['after']))
+    assert after['result'] != baseline_board
+    pair = f"{chain['jobs'][0]}>{chain['jobs'][1]}"
+    assert after['result']['reasons'][pair] == 'transfer_buffer_too_tight'
+    # 失效的跨片区连班不能再被推荐：这两个岗位不得同时出现在任何连班计划里。
+    invalidated = set(chain['jobs'])
+    assert all(not (plan['kind'] == 'chain' and invalidated.issubset(plan['jobs']))
+               for plan in after['result']['plans'])
+
+    store.rollback(traffic['channel'], traffic['rollback'])
+    restored = open_store(tmp_path / 'service.sqlite').decide(dict(request, at=traffic['restored']))
+    assert restored['result'] == baseline_board
+
+    # 已签发回执不可变，回读仍复现原排班和当时的换场依据。
+    replayed = store.receipt(before['receipt'])
+    assert replayed == before
+    replayed_chain = next(plan for plan in replayed['result']['plans'] if plan['kind'] == 'chain')
+    assert replayed_chain['transfer'] == chain['transfer']
+    feasibility = next(step for step in replayed['trace'] if step['channel'] == 'shift_feasibility')
+    assert feasibility['revision'] == 'baseline'
+
+
+def test_chain_mode_is_opt_in_and_single_mode_keeps_the_original_slate(tmp_path):
+    store = open_store(tmp_path / 'service.sqlite')
+    single = store.decide(fixture()['request'], retain=False)
+    assert single['result']['chain_mode'] == 'single'
+    assert single['result']['plans'] == []
+    chain = store.decide(fixture()['chain_request'], retain=False)
+    assert chain['result']['chain_mode'] == 'chain'
+    assert chain['result']['plans']

@@ -4,7 +4,7 @@ from .audit import browse, review
 from .contracts import key_of, live, normalize_record
 from .decision import evaluate
 
-UPSTREAM = ('employer_balance',)
+UPSTREAM = ('shift_chain',)
 
 
 def materialize(baseline, rows, *, allow_remove):

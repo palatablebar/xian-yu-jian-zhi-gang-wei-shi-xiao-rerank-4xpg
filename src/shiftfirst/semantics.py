@@ -65,6 +65,15 @@ def allowed_values(request, name, choices):
     return value
 
 
+def optional_choice(request, name, choices, default):
+    if name not in request:
+        return default
+    value = request[name]
+    if not isinstance(value, str) or value not in choices:
+        raise ValueError(f'{name} must be one of {sorted(choices)}')
+    return value
+
+
 def require_mapping(value, field):
     if not isinstance(value, Mapping):
         raise ValueError(f'{field} must be a JSON object')

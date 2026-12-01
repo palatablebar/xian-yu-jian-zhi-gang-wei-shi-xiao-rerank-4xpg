@@ -232,12 +232,21 @@ class Registry:
             dependencies = {}
             trace = []
             for channel, stage in self.stages.items():
+                consumed = {name: dependencies[name] for name in stage.UPSTREAM}
+                if getattr(stage, 'PURE', False):
+                    result = stage.run([], request, context, at)
+                    dependency = digest([channel, 'pure', consumed, result])
+                    dependencies[channel] = dependency
+                    trace.append({'channel': channel, 'revision': 'pure', 'activation': None,
+                                  'depends_on': consumed, 'fingerprint': dependency,
+                                  'quarantined': 0})
+                    context[channel] = result
+                    continue
                 active = self.current(connection, channel, at)
                 if active is None:
                     return {'status': 'unavailable', 'reason': 'no_effective_revision', 'channel': channel, 'at': at}
                 revision = self.revision(connection, channel, active['revision'])
                 rows = json.loads(revision['records'])
-                consumed = {name: dependencies[name] for name in stage.UPSTREAM}
                 result = stage.run(rows, request, context, at)
                 dependency = digest([channel, active['sequence'], revision['content_hash'], consumed, result])
                 dependencies[channel] = dependency

@@ -5,7 +5,9 @@ from shiftfirst.runtime import instant
 
 
 ROWS = [{'id': 'north', 'county': 'lake', 'district': 'north-lake', 'travel_minutes': 22, 'allowed': True},
- {'id': 'cross', 'county': 'lake', 'district': 'across-lake', 'travel_minutes': 65, 'allowed': False}]
+ {'id': 'cross', 'county': 'lake', 'district': 'across-lake', 'travel_minutes': 65, 'allowed': False},
+ {'id': 'north-to-east', 'county': 'lake', 'from_district': 'north-lake', 'district': 'east-lake',
+  'travel_minutes': 20, 'allowed': True}]
 UPSTREAM = {}
 QUERY = {'county': 'lake',
  'person': 'w18',
@@ -61,3 +63,28 @@ def test_departure_lower_bound_considers_both_now_and_availability():
     request["available_from"] = "2026-12-01T06:00:00Z"
     decision = inspect(rows, request, upstream, AT)['decision']
     assert decision["arrivals"]["north-lake"] == "2026-12-01T08:22:00.000000+00:00"
+
+
+def test_transfer_records_feed_the_transfer_matrix_not_first_arrivals():
+    decision = inspect(deepcopy(ROWS), QUERY, UPSTREAM, AT)['decision']
+    # 换场记录不能被当成从出发点到 east-lake 的到岗时间。
+    assert 'east-lake' not in decision['arrivals']
+    assert decision['transfers'] == {'north-lake': {'east-lake': 20}}
+
+
+def test_disallowed_and_unscoped_transfers_are_not_verified():
+    rows = deepcopy(ROWS)
+    rows.append({'id': 'blocked-lane', 'county': 'lake', 'from_district': 'north-lake',
+                 'district': 'across-lake', 'travel_minutes': 40, 'allowed': False})
+    rows.append({'id': 'other-county-lane', 'county': 'forest', 'from_district': 'north-lake',
+                 'district': 'east-lake', 'travel_minutes': 10, 'allowed': True})
+    decision = inspect(rows, QUERY, UPSTREAM, AT)['decision']
+    assert decision['transfers'] == {'north-lake': {'east-lake': 20}}
+
+
+def test_duplicate_transfer_lane_keeps_the_conservative_longer_travel_time():
+    rows = deepcopy(ROWS)
+    rows.append({'id': 'north-to-east-slow', 'county': 'lake', 'from_district': 'north-lake',
+                 'district': 'east-lake', 'travel_minutes': 35, 'allowed': True})
+    decision = inspect(rows, QUERY, UPSTREAM, AT)['decision']
+    assert decision['transfers'] == {'north-lake': {'east-lake': 35}}

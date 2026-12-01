@@ -48,6 +48,11 @@ FIELDS = (
     Field('travel_minutes', 'integer', True),
     Field('allowed', 'flag', True),
 )
+# 可选字段：携带 from_district 时表示两个片区间的换场车程，
+# 缺省时保持“从求职者出发点到 district”的到岗语义。
+OPTIONAL_FIELDS = (
+    Field('from_district', 'text', False),
+)
 
 
 def key_of(record):
@@ -68,6 +73,9 @@ def normalize_record(record):
             result[field.name] = field.parse(record[field.name])
         elif field.required:
             raise ValueError(f'{field.name}:required')
+    for field in OPTIONAL_FIELDS:
+        if field.name in record and record[field.name] is not None:
+            result[field.name] = field.parse(record[field.name])
     for field in ('starts', 'ends'):
         if field in record:
             result[field] = instant(record[field])

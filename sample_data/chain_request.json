@@ -1,0 +1,10 @@
+{
+  "county": "lake",
+  "person": "w18",
+  "available_from": "2026-12-01T09:00:00Z",
+  "available_until": "2026-12-01T19:00:00Z",
+  "limit": 4,
+  "chain_mode": "chain",
+  "changeover_minutes": 15,
+  "at": "2026-12-01T08:00:00Z"
+}

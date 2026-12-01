@@ -16,6 +16,16 @@
     "limit": 2,
     "at": "2026-12-01T08:00:00Z"
   },
+  "chain_request": {
+    "county": "lake",
+    "person": "w18",
+    "available_from": "2026-12-01T09:00:00Z",
+    "available_until": "2026-12-01T19:00:00Z",
+    "limit": 4,
+    "chain_mode": "chain",
+    "changeover_minutes": 15,
+    "at": "2026-12-01T08:00:00Z"
+  },
   "channels": {
     "shift_feasibility": [
       {
@@ -23,6 +33,21 @@
         "county": "lake",
         "district": "north-lake",
         "travel_minutes": 22,
+        "allowed": true
+      },
+      {
+        "id": "east",
+        "county": "lake",
+        "district": "east-lake",
+        "travel_minutes": 30,
+        "allowed": true
+      },
+      {
+        "id": "north-to-east",
+        "county": "lake",
+        "from_district": "north-lake",
+        "district": "east-lake",
+        "travel_minutes": 20,
         "allowed": true
       },
       {
@@ -100,6 +125,30 @@
         "start": "2026-12-01T13:15:00Z",
         "finish": "2026-12-01T17:15:00Z",
         "openings": 4
+      },
+      {
+        "id": "market-early",
+        "county": "lake",
+        "district": "north-lake",
+        "employer": "green-market",
+        "sector": "retail",
+        "pay": 18,
+        "posted": "2026-12-01T07:50:00Z",
+        "start": "2026-12-01T09:30:00Z",
+        "finish": "2026-12-01T11:30:00Z",
+        "openings": 3
+      },
+      {
+        "id": "harbor-late",
+        "county": "lake",
+        "district": "east-lake",
+        "employer": "east-harbor",
+        "sector": "logistics",
+        "pay": 32,
+        "posted": "2026-12-01T07:50:00Z",
+        "start": "2026-12-01T12:30:00Z",
+        "finish": "2026-12-01T15:30:00Z",
+        "openings": 2
       },
       {
         "id": "invalid-1",
@@ -396,5 +445,31 @@
     },
     "after": "2026-12-01T08:01:00Z",
     "restored": "2026-12-01T08:02:00Z"
+  },
+  "traffic_change": {
+    "channel": "shift_feasibility",
+    "publication": {
+      "revision": "north-east-congestion",
+      "effective": "2026-12-01T08:03:00Z",
+      "expected": "baseline",
+      "mode": "delta",
+      "rows": [
+        {
+          "id": "north-to-east",
+          "county": "lake",
+          "from_district": "north-lake",
+          "district": "east-lake",
+          "travel_minutes": 55,
+          "allowed": true
+        }
+      ]
+    },
+    "rollback": {
+      "revision": "baseline",
+      "expected": "north-east-congestion",
+      "effective": "2026-12-01T08:04:00Z"
+    },
+    "after": "2026-12-01T08:03:00Z",
+    "restored": "2026-12-01T08:04:00Z"
   }
 }

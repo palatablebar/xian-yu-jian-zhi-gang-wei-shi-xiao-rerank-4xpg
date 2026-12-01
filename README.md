@@ -12,7 +12,15 @@ docker compose exec -T app python -m shiftfirst.cli demo
 docker compose exec -T app python -m pytest -q
 ```
 
-`demo` 顺序展示当前结果、发布变更、更新后的结果、撤销后的恢复以及脏数据退化。演示使用临时库，服务数据留在 Compose 卷。`docker compose down` 后可再次启动并查询已有回执。
+`demo` 顺序展示当前结果、发布变更、更新后的结果、撤销后的恢复以及脏数据退化。演示使用临时库，服务数据留在 Compose 卷。`docker compose down` 后可再次启动并查询已有回执。连班演示额外回放一次交通规则更新：跨片区换场车程上调后，余量不达标的连班退出首屏、两班回到单班，撤销后恢复；新旧决策都保留可回读的回执与换场依据。
+
+## 连班模式
+
+请求带 `"chain_mode": "chain"`（默认 `single`）即进入连班模式，首屏 `result.plans` 给出当天排班，每项是 `single` 或 `chain`，连班附带 `transfer` 换场依据（间隔、核实车程、余量、缓冲）。`changeover_minutes` 可覆盖默认 15 分钟的最低换场缓冲。时间重叠的两班不会同排；跨片区车程无法核实（`transfer_unverified`）或余量不足（`transfer_buffer_too_tight`）时不组连班，两班各自以单班推荐。样例见 `sample_data/chain_request.json`：
+
+```sh
+docker compose exec -T app python -m shiftfirst.cli suggest-shifts --input sample_data/chain_request.json
+```
 
 ## 查询及版本操作
 

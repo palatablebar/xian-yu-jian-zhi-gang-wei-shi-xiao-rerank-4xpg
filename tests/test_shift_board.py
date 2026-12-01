@@ -10,8 +10,10 @@ ROWS = [{'id': 'lake-station', 'county': 'lake', 'terminal': 'lake-work', 'max_c
   'terminal': 'forest-work',
   'max_cards': 5,
   'accepting': False}]
-UPSTREAM = {'employer_balance': {'items': ['van-pack', 'kitchen'],
+UPSTREAM = {'shift_chain': {'items': ['van-pack', 'kitchen'],
                       'reasons': {'dock-load': 'exposure_cap'},
+                      'chain_mode': 'single',
+                      'plans': [],
                       'jobs': {'dock-load': {'id': 'dock-load',
                                              'county': 'lake',
                                              'district': 'north-lake',

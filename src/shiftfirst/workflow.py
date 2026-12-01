@@ -10,6 +10,7 @@ from .county_jobs import service as county_jobs
 from .visit_features import service as visit_features
 from .decline_memory import service as decline_memory
 from .employer_balance import service as employer_balance
+from .shift_chain import service as shift_chain
 from .shift_board import service as shift_board
 
 TITLE = '县域兼职岗位时效重排'
@@ -19,6 +20,7 @@ CHANNELS = {
     'visit_features': visit_features,
     'decline_memory': decline_memory,
     'employer_balance': employer_balance,
+    'shift_chain': shift_chain,
     'shift_board': shift_board,
 }
 SAMPLE = Path(__file__).resolve().parents[2] / 'sample_data' / 'operations.json'
@@ -60,6 +62,18 @@ def demonstration():
         if not isinstance(dirty_request, Mapping):
             raise ValueError('degraded fixture must be a request object')
         degraded = store.decide(dirty_request)
+        chain_request = sample['chain_request']
+        chain_baseline = store.decide(chain_request)
+        traffic = sample['traffic_change']
+        traffic_update = store.publish(traffic['channel'], traffic['publication'])
+        chain_after_traffic = open_store(database).decide(dict(chain_request, at=traffic['after']))
+        traffic_reversal = store.rollback(traffic['channel'], traffic['rollback'])
+        chain_restored = open_store(database).decide(dict(chain_request, at=traffic['restored']))
         return {'service': TITLE, 'baseline': summarize(baseline), 'publication': update,
                 'changed': summarize(changed), 'rollback': reversal,
-                'restored': summarize(restored), 'degraded': summarize(degraded)}
+                'restored': summarize(restored), 'degraded': summarize(degraded),
+                'chain_baseline': summarize(chain_baseline),
+                'traffic_publication': traffic_update,
+                'chain_after_traffic': summarize(chain_after_traffic),
+                'traffic_rollback': traffic_reversal,
+                'chain_restored': summarize(chain_restored)}
